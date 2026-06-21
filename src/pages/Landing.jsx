@@ -1,3 +1,4 @@
+import heroBg from "../assets/hero.png";
 import {
   ArrowRight,
   Brain,
@@ -12,18 +13,32 @@ import {
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-zinc-950 text-white relative overflow-hidden">
+     <div className="min-h-screen text-white relative overflow-hidden">
+      {/* Background Image */}
+<div
+  className="absolute inset-0 bg-cover bg-center opacity-70"
+  style={{
+    backgroundImage: `url(${heroBg})`
+  }}
+></div>
+<div className="absolute top-40 left-20 w-3 h-3 bg-violet-400 rounded-full animate-ping"></div>
 
+<div className="absolute top-60 right-40 w-3 h-3 bg-violet-400 rounded-full animate-ping"></div>
+
+<div className="absolute bottom-40 left-1/3 w-3 h-3 bg-violet-400 rounded-full animate-ping"></div>
+
+{/* Dark Overlay */}
+<div className="absolute inset-0 bg-black/50"></div>
       {/* Background Glow */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute left-1/2 top-40 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-3xl" />
       </div>
-
+       <div className="relative z-10">
       {/* Navbar */}
       <nav className="flex items-center justify-between px-8 py-6 border-b border-zinc-800">
-        <h1 className="text-2xl font-bold">
-          TraceBack
-        </h1>
+        <h1 className="text-2xl font-bold text-white hover:text-violet-400 transition">
+  TraceBack
+</h1>
 
         <a
           href="/analyze"
@@ -32,7 +47,7 @@ export default function Landing() {
           Get Started
         </a>
       </nav>
-
+   
       {/* Hero */}
       <section className="max-w-7xl mx-auto px-8 py-20 text-center">
 
@@ -40,7 +55,7 @@ export default function Landing() {
           AI-Powered Coding Growth Mentor
         </div>
 
-        <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
+        <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 hover:scale-105 transition duration-500">
           Trace Every Mistake
           <br />
           <span className="text-violet-500">
@@ -58,7 +73,7 @@ export default function Landing() {
 
           <a
             href="/analyze"
-            className="bg-violet-600 hover:bg-violet-500 transition px-6 py-3 rounded-xl flex items-center gap-2"
+            className="bg-violet-600 hover:bg-violet-500 px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg shadow-violet-500/30 hover:shadow-violet-500/60 transition-all"
           >
             Start Analysis
             <ArrowRight size={18} />
@@ -66,11 +81,20 @@ export default function Landing() {
 
           <a
             href="#how-it-works"
-            className="border border-zinc-700 hover:border-zinc-500 px-6 py-3 rounded-xl transition"
+            className="bg-violet-600 hover:bg-violet-500 transition px-6 py-3 rounded-xl flex items-center gap-2"
           >
             Learn More
           </a>
+          <div className="flex justify-center gap-4">
+  <a
+    href="/visuals"
+    className="bg-violet-600 hover:bg-violet-500 px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg shadow-violet-500/30 hover:shadow-violet-500/60 transition-all"
+          >
+    Explore Visualizer
+     <ArrowRight size={18} />
+  </a>
 
+</div>
         </div>
 
       </section>
@@ -259,7 +283,7 @@ export default function Landing() {
         </div>
 
       </section>
-
+</div>
     </div>
   );
 }
