@@ -1,19 +1,59 @@
 import { useState } from "react";
 import { Search, Loader2 } from "lucide-react";
+import { analyzeCode } from "../services/gemini";
 
 export default function Analyze() {
   const [loading, setLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
-
-  const handleAnalyze = () => {
+  const [problemName, setProblemName] = useState("");
+  const [topic, setTopic] = useState("Arrays");
+  const [code, setCode] = useState("");
+const [error, setError] = useState("");
+const [analysis, setAnalysis] = useState(null);
+  const handleAnalyze = async () => {
+  try {
+    setError("");
     setLoading(true);
     setShowResults(false);
 
-    setTimeout(() => {
-      setLoading(false);
-      setShowResults(true);
-    }, 2000);
-  };
+    const response = await analyzeCode(
+      problemName,
+      topic,
+      code
+    );
+    await new Promise(resolve =>
+  setTimeout(resolve, 1500)
+);
+    const cleaned = response
+  .replace(/```json/g, "")
+  .replace(/```/g, "");
+
+const parsed = JSON.parse(cleaned);
+
+
+
+
+setAnalysis(parsed);
+setShowResults(true);
+    
+  } 
+  catch (err) {
+  console.error("FULL ERROR:", err);
+
+  if (err.message.includes("429")) {
+    setError(
+      "AI usage limit reached. Please try again later."
+    );
+  } else {
+    setError(
+      "Unable to analyze the solution right now."
+    );
+  }
+}
+  finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white">
@@ -56,6 +96,8 @@ export default function Analyze() {
                 type="text"
                 placeholder="e.g. Binary Tree Level Order Traversal"
                 className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3"
+                value={problemName}
+                onChange={(e) => setProblemName(e.target.value)}
               />
             </div>
 
@@ -64,7 +106,11 @@ export default function Analyze() {
                 Topic
               </label>
 
-              <select className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3">
+              <select
+  value={topic}
+  onChange={(e) => setTopic(e.target.value)}
+  className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3"
+>
                 <option>Arrays</option>
                 <option>Strings</option>
                 <option>Trees</option>
@@ -82,10 +128,12 @@ export default function Analyze() {
             </label>
 
             <textarea
-              rows="12"
-              placeholder="Paste solution here..."
-              className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 resize-none"
-            />
+  value={code}
+  onChange={(e) => setCode(e.target.value)}
+  rows="12"
+  placeholder="Paste solution here..."
+  className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 resize-none"
+/>
 
           </div>
 
@@ -96,7 +144,7 @@ export default function Analyze() {
             <Search size={18} />
             Analyze Solution
           </button>
-
+          
         </div>
 
         {/* Loading */}
@@ -109,16 +157,33 @@ export default function Analyze() {
               className="animate-spin mx-auto text-violet-500 mb-4"
             />
 
-            <h3 className="text-xl font-semibold mb-2">
-              Analyzing your solution...
-            </h3>
+           <h3 className="text-xl font-semibold mb-4">
+  Analyzing your solution...
+</h3>
 
-            <p className="text-zinc-400">
-              Detecting mistakes, concept gaps and learning patterns.
-            </p>
+<div className="space-y-2 text-zinc-400">
+
+  <p>✓ Evaluating correctness</p>
+
+  <p>✓ Checking time & space complexity</p>
+
+  <p>✓ Detecting edge cases</p>
+
+  <p>✓ Building learning roadmap</p>
+
+  <p>✓ Generating interview feedback</p>
+
+</div>
 
           </div>
         )}
+        {error && (
+  <div className="bg-red-500/10 border border-red-500 rounded-2xl p-4 mb-6">
+    <p className="text-red-400">
+      {error}
+    </p>
+  </div>
+)}
 
         {/* Results */}
 
@@ -147,7 +212,7 @@ export default function Analyze() {
       </p>
 
       <p className="text-4xl font-bold">
-        72
+         {analysis?.optimizationScore}
         <span className="text-zinc-500 text-2xl">
           /100
         </span>
@@ -160,7 +225,7 @@ export default function Analyze() {
       </p>
 
       <p className="text-4xl font-bold text-green-400">
-        84%
+        {analysis?.confidence}%
       </p>
     </div>
 
@@ -170,7 +235,7 @@ export default function Analyze() {
       </p>
 
       <p className="text-4xl font-bold text-yellow-400">
-        68%
+        {analysis?.interviewReadiness}%
       </p>
     </div>
 
@@ -179,10 +244,7 @@ export default function Analyze() {
   <div className="border-t border-zinc-800 pt-5">
 
     <p className="text-zinc-300 leading-relaxed">
-      Your solution is logically correct but suffers from
-      recursive base-condition mistakes and missing edge case
-      coverage. Additional optimization and concept reinforcement
-      are recommended before interview-level usage.
+      {analysis?.summary}
     </p>
 
 
@@ -198,11 +260,11 @@ export default function Analyze() {
     <p className="text-zinc-400 text-sm mb-2">Current Complexity</p>
 
     <p className="text-red-400 font-semibold">
-      Time: O(N²)
+      Time: {analysis?.currentComplexity?.time}
     </p>
 
     <p className="text-red-400 font-semibold">
-      Space: O(N)
+      Space: {analysis?.currentComplexity?.space}
     </p>
   </div>
 
@@ -210,27 +272,28 @@ export default function Analyze() {
     <p className="text-zinc-400 text-sm mb-2">Optimal Complexity</p>
 
     <p className="text-green-400 font-semibold">
-      Time: O(N)
+          Time: {analysis?.optimalComplexity?.time}
     </p>
 
     <p className="text-green-400 font-semibold">
-      Space: O(N)
+       Space: {analysis?.optimalComplexity?.space}
     </p>
   </div>
-  <div className="mt-8 p-4 rounded-xl bg-violet-500/10 border border-violet-500/20">
-  <h4 className="text-violet-400 font-semibold mb-2">
-    Optimization Opportunity
-  </h4>
-
-  <p className="text-zinc-300">
-   Replace repeated subtree traversals with a single BFS
-traversal to achieve optimal runtime performance.
-  </p>
-</div>
+ 
 
 </div>
   
+<div className="mt-8 border-t border-zinc-800 pt-6">
 
+  <h4 className="text-violet-400 font-semibold mb-3">
+    Optimization Opportunity
+  </h4>
+
+  <p className="text-zinc-300 leading-relaxed max-w-4xl">
+    {analysis.optimizationOpportunity}
+  </p>
+
+</div>
 </div>
 
 </div>
@@ -250,31 +313,33 @@ traversal to achieve optimal runtime performance.
       </h4>
 
       <p className="text-zinc-300">
-        Weak understanding of recursive base conditions.
+       {analysis?.rootCause}
       </p>
     </div>
-
+{analysis?.recurringPattern &&
+ analysis.recurringPattern !== "N/A" && (
     <div>
       <h4 className="font-semibold mb-2">
         Recurring Pattern
       </h4>
 
       <p className="text-zinc-300">
-        Missing null checks and incomplete edge case handling.
+         {analysis?.recurringPattern}
       </p>
     </div>
-
+)}
+{analysis?.regressionAlert &&
+ analysis.regressionAlert !== "N/A" && (
     <div>
       <h4 className="font-semibold mb-2">
         Regression Alert
       </h4>
 
       <p className="text-zinc-300">
-        Similar mistakes were previously fixed in simpler
-        problems but have reappeared in tree-based questions.
+        {analysis?.regressionAlert}
       </p>
     </div>
-
+)}
   </div>
 
 </div>
@@ -287,7 +352,7 @@ traversal to achieve optimal runtime performance.
   </h3>
 
   <div className="text-4xl font-bold mb-4">
-    68%
+    {analysis?.interviewReadiness}%
   </div>
 
   <div className="grid md:grid-cols-2 gap-8">
@@ -298,8 +363,9 @@ traversal to achieve optimal runtime performance.
       </h4>
 
       <ul className="list-disc list-inside text-zinc-300">
-        <li>Logic Correct</li>
-        <li>Main Cases Covered</li>
+        {analysis?.strengths?.map((item, index) => (
+    <li key={index}>{item}</li>
+  ))}
       </ul>
     </div>
 
@@ -309,9 +375,9 @@ traversal to achieve optimal runtime performance.
       </h4>
 
       <ul className="list-disc list-inside text-zinc-300">
-        <li>Edge Case Coverage</li>
-        <li>Complexity Optimization</li>
-        <li>Recursive Base Conditions</li>
+         {analysis?.improvements?.map((item, index) => (
+    <li key={index}>{item}</li>
+  ))}
       </ul>
     </div>
 
@@ -328,27 +394,14 @@ traversal to achieve optimal runtime performance.
               </h3>
 
               <ul className="list-disc list-inside space-y-2">
-                <li>root == NULL</li>
-                <li>single node tree</li>
+               {analysis?.edgeCases?.map((item, index) => (
+  <li key={index}>{item}</li>
+))}
               </ul>
 
             </div>
 
-            {/* Prerequisites */}
-
-            <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
-
-              <h3 className="text-violet-500 font-semibold mb-3">
-  Learning Roadmap
-</h3>
-
-              <ul className="list-disc list-inside space-y-2">
-                <li>Recursion</li>
-                <li>Tree Traversals</li>
-                <li>DFS Fundamentals</li>
-              </ul>
-
-            </div>
+            
 
             {/* Recommended Questions */}
 
@@ -359,51 +412,34 @@ traversal to achieve optimal runtime performance.
               </h3>
 
               <ul className="list-disc list-inside space-y-2">
-                <li>Same Tree</li>
-                <li>Maximum Depth of Binary Tree</li>
-                <li>Balanced Binary Tree</li>
+                {analysis?.recommendedQuestions?.map((item, index) => (
+  <li key={index}>{item}</li>
+))}
               </ul>
 
             </div>
+              {/* Learning Path */}
 
-            
+<div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
 
-            {/* Dependency Graph */}
+  <h3 className="text-violet-500 font-semibold mb-4">
+    Learning Path
+  </h3>
 
-            <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+  <div className="flex flex-wrap gap-3">
 
-              <h3 className="text-violet-500 font-semibold mb-5">
-                Learning Dependency Graph
-              </h3>
-                <div className="flex flex-col items-center gap-3">
+    {analysis?.prerequisites?.map((item, index) => (
+      <span
+        key={index}
+        className="px-4 py-2 bg-violet-500/10 border border-violet-500/30 text-violet-300 rounded-full"
+      >
+        {item}
+      </span>
+    ))}
 
-  <div className="bg-red-500/20 border border-red-500 text-red-300 px-6 py-3 rounded-xl">
-    Missing Base Condition
-  </div>
-
-  <span className="text-violet-400 text-xl">↓</span>
-
-  <div className="bg-zinc-950 px-6 py-3 rounded-xl border border-zinc-700">
-    Recursion
-  </div>
-
-  <span className="text-violet-400 text-xl">↓</span>
-
-  <div className="bg-zinc-950 px-6 py-3 rounded-xl border border-zinc-700">
-    Tree Traversals
-  </div>
-
-  <span className="text-violet-400 text-xl">↓</span>
-
-  <div className="bg-violet-600 px-6 py-3 rounded-xl">
-    Binary Tree Level Order Traversal
   </div>
 
 </div>
-              
-
-            </div>
-
           </div>
         )}
 
