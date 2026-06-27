@@ -1,9 +1,8 @@
-````markdown
 # 🚀 TraceBack – AI-Powered Coding Growth Mentor
 
 ![React](https://img.shields.io/badge/React-19-blue)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC)
-![Gemini API](https://img.shields.io/badge/Google-Gemini_API-4285F4)
+![Google Gemini](https://img.shields.io/badge/Google-Gemini_API-4285F4)
 ![Vercel](https://img.shields.io/badge/Deployment-Vercel-black)
 ![Status](https://img.shields.io/badge/Status-Active-success)
 
@@ -11,15 +10,15 @@
 
 ## 🌐 Live Demo
 
-🔗 **Live:** https://trace-back-omega.vercel.app/
+🔗 **Live Demo:** https://trace-back-omega.vercel.app/
 
-💻 **Repository:** https://github.com/Manaswini-2512/TraceBack
+💻 **GitHub Repository:** https://github.com/Manaswini-2512/TraceBack
 
 ---
 
 # 📖 Overview
 
-TraceBack is an AI-powered learning platform designed to help programmers understand **why mistakes happen** rather than simply determining whether a solution is correct.
+TraceBack is an AI-powered learning platform designed to help programmers understand **why mistakes happen** instead of simply determining whether a solution is correct.
 
 Unlike traditional coding platforms that primarily focus on correctness, TraceBack analyzes submitted solutions, identifies concept gaps, detects recurring weaknesses, recommends prerequisite topics, and provides interactive visualizations to accelerate learning.
 
@@ -42,17 +41,17 @@ However, they rarely explain:
 - Which prerequisite topics should be learned first?
 - How can similar mistakes be prevented?
 
-As a result, learners repeatedly make similar mistakes without understanding their root cause.
+As a result, learners often repeat similar mistakes without understanding their root cause.
 
-**TraceBack solves this challenge through AI-driven root cause analysis, concept mapping, and interactive visualizations.**
+**TraceBack addresses this challenge through AI-powered root cause analysis, concept mapping, and interactive visualizations.**
 
 ---
 
 # ✨ Key Features
 
-## 🤖 AI Code Analysis
+## 🤖 AI-Powered Code Analysis
 
-- AI-powered solution evaluation using Google Gemini
+- Solution evaluation using Google Gemini
 - Context-aware code understanding
 - Structured JSON-based analysis
 - Optimization suggestions
@@ -61,9 +60,9 @@ As a result, learners repeatedly make similar mistakes without understanding the
 
 ## 📊 Performance Scoring
 
-- Optimization Score
-- Confidence Score
-- Interview Readiness Score
+- Optimization Score (0–100)
+- Confidence Score (0–100)
+- Interview Readiness Score (0–100)
 
 ---
 
@@ -71,8 +70,8 @@ As a result, learners repeatedly make similar mistakes without understanding the
 
 - Detects recurring mistakes
 - Identifies weak concepts
-- Explains why mistakes occurred
-- Suggests improvements
+- Explains why mistakes occur
+- Suggests improvement strategies
 
 ---
 
@@ -81,7 +80,7 @@ As a result, learners repeatedly make similar mistakes without understanding the
 - Current Time Complexity
 - Current Space Complexity
 - Optimal Complexity
-- Performance improvement recommendations
+- Performance optimization recommendations
 
 ---
 
@@ -112,8 +111,8 @@ As a result, learners repeatedly make similar mistakes without understanding the
 
 ## 🌳 Interactive Visualizers
 
-- BFS Visualization
-- DFS Visualization
+- BFS Traversal Visualization
+- DFS Traversal Visualization
 - Step-by-step execution
 - Replay functionality
 
@@ -130,9 +129,9 @@ As a result, learners repeatedly make similar mistakes without understanding the
 ## 🎨 User Experience
 
 - Responsive Design
-- Dark Theme
+- Modern Dark Theme
 - Interactive Animations
-- Modern UI
+- Clean and Intuitive Interface
 
 ---
 
@@ -142,27 +141,26 @@ As a result, learners repeatedly make similar mistakes without understanding the
 Code Submission
         │
         ▼
-Google Gemini Analysis
+ Google Gemini Analysis
         │
         ▼
-Root Cause Detection
+ Root Cause Detection
         │
         ▼
-Complexity Evaluation
+ Complexity Evaluation
         │
         ▼
-Concept Gap Identification
+ Concept Gap Identification
         │
         ▼
-Dependency Mapping
+ Dependency Mapping
         │
         ▼
-Practice Recommendations
+ Personalized Recommendations
         │
         ▼
-Interactive Visualizations
-```
-
+ Interactive Visualizations
+ ````markdown
 ---
 
 # 🏛️ Project Architecture
@@ -181,7 +179,7 @@ TraceBack
 ├── Learning Intelligence
 │   ├── Concept Gap Detection
 │   ├── Dependency Mapping
-│   └── Practice Recommendation
+│   └── Practice Recommendations
 │
 ├── Visualization Engine
 │   ├── BFS Visualizer
@@ -196,7 +194,7 @@ TraceBack
 
 ## Frontend
 
-- React
+- React.js
 - JavaScript
 - Tailwind CSS
 - React Router
@@ -205,17 +203,18 @@ TraceBack
 
 - Google Gemini API
 - Prompt Engineering
+- Structured JSON Response Generation
 
 ## Visualization
 
-- Interactive Graph Visualizations
-- BFS & DFS Simulation
+- Interactive BFS & DFS Visualizer
+- Dynamic Graph Rendering
 
 ## Deployment
 
 - Vercel
 
-## Tools
+## Developer Tools
 
 - Git
 - GitHub
@@ -227,78 +226,119 @@ TraceBack
 
 ## 🏠 Landing Page
 
-> *(Add Screenshot)*
-
+![Landing Page](images/landing.png)
 ---
 
 ## 🤖 AI Analysis Dashboard
 
-> *(Add Screenshot)*
+![AI Analysis](images/analysis.png)
 
 ---
 
-## 🌳 BFS / DFS Visualizer
+## 🌳 BFS Visualizer
 
-> *(Add Screenshot)*
+![BFS](images/bfs.png)
+
+---
+
+## 🌳 DFS Visualizer
+
+![DFS](images/dfs.png)
+
+
 
 ---
 
 ## 🔗 Concept Dependency Graph
 
-> *(Add Screenshot)*
+![Dependency Graph](images/dependency.png)
+---
+
+# 🚀 Getting Started
+
+## Prerequisites
+
+- Node.js (v18 or above)
+- npm
 
 ---
 
-# 🚀 Installation
+## Clone Repository
 
 ```bash
 git clone https://github.com/Manaswini-2512/TraceBack.git
 
 cd TraceBack
+```
 
+---
+
+## Install Dependencies
+
+```bash
 npm install
+```
 
+---
+
+## Start Development Server
+
+```bash
 npm run dev
+```
+
+---
+
+# 📁 Project Structure
+
+```text
+TraceBack/
+
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   ├── utils/
+│   ├── App.jsx
+│   └── main.jsx
+├── package.json
+├── vite.config.js
+└── README.md
 ```
 
 ---
 
 # 📈 Current Limitations
 
-- Supports single code submission analysis
-- BFS and DFS visualizations currently implemented
-- User authentication not yet available
-- Learning history is not persisted
+- Supports single code submission analysis.
+- BFS and DFS visualizations are currently implemented.
+- User authentication is not yet available.
+- Learning history is not persisted.
+- Supports selected visualization modules only.
 
 ---
 
 # 🗺️ Roadmap
 
-✅ AI Code Analysis
+- ✅ AI Code Analysis
+- ✅ Root Cause Detection
+- ✅ Interview Readiness Score
+- ✅ BFS Visualizer
+- ✅ DFS Visualizer
+- ✅ Concept Dependency Graph
 
-✅ Root Cause Detection
+### Planned Features
 
-✅ Interview Readiness Score
-
-✅ BFS Visualizer
-
-✅ DFS Visualizer
-
-✅ Concept Dependency Graph
-
-⬜ User Authentication
-
-⬜ Progress Tracking
-
-⬜ Learning Analytics Dashboard
-
-⬜ Dynamic Programming Visualizer
-
-⬜ Graph Algorithm Visualizer
-
-⬜ Tree Visualizer
-
-⬜ Cloud Database Integration
+- ⬜ User Authentication
+- ⬜ Progress Tracking
+- ⬜ Learning Analytics Dashboard
+- ⬜ Dynamic Programming Visualizer
+- ⬜ Graph Algorithm Visualizer
+- ⬜ Tree Visualizer
+- ⬜ Cloud Database Integration
+- ⬜ Personalized Learning Dashboard
 
 ---
 
@@ -306,12 +346,12 @@ npm run dev
 
 TraceBack helps learners:
 
-- Understand coding mistakes deeply
-- Build stronger problem-solving skills
-- Strengthen programming fundamentals
-- Improve interview readiness
-- Learn through interactive visualizations
-- Follow structured learning paths
+- Understand coding mistakes deeply.
+- Build stronger programming fundamentals.
+- Improve analytical thinking.
+- Strengthen interview readiness.
+- Learn through interactive visualizations.
+- Follow structured learning paths instead of memorizing solutions.
 
 ---
 
@@ -323,7 +363,7 @@ Traditional coding platforms answer:
 
 TraceBack answers:
 
-> **"Why did you make this mistake, and how can you avoid it in the future?"**
+> **"Why did you make this mistake, and how can you avoid it next time?"**
 
 By combining AI analysis, concept mapping, and interactive visualizations, TraceBack transforms coding mistakes into meaningful learning experiences.
 
