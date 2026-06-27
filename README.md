@@ -1,156 +1,171 @@
+````markdown
 # 🚀 TraceBack – AI-Powered Coding Growth Mentor
 
-## Overview
+![React](https://img.shields.io/badge/React-19-blue)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC)
+![Gemini API](https://img.shields.io/badge/Google-Gemini_API-4285F4)
+![Vercel](https://img.shields.io/badge/Deployment-Vercel-black)
+![Status](https://img.shields.io/badge/Status-Active-success)
 
-TraceBack is an AI-powered learning platform designed to help programmers understand *why* they make mistakes rather than simply identifying whether a solution is correct or incorrect.
+---
 
-Unlike traditional coding platforms that focus primarily on correctness, TraceBack analyzes submitted solutions, identifies underlying concept gaps, detects recurring weaknesses, recommends prerequisite topics, and provides interactive visualizations to accelerate learning.
+## 🌐 Live Demo
+
+🔗 **Live:** https://trace-back-omega.vercel.app/
+
+💻 **Repository:** https://github.com/Manaswini-2512/TraceBack
+
+---
+
+# 📖 Overview
+
+TraceBack is an AI-powered learning platform designed to help programmers understand **why mistakes happen** rather than simply determining whether a solution is correct.
+
+Unlike traditional coding platforms that primarily focus on correctness, TraceBack analyzes submitted solutions, identifies concept gaps, detects recurring weaknesses, recommends prerequisite topics, and provides interactive visualizations to accelerate learning.
 
 The platform transforms coding mistakes into personalized learning opportunities, helping students become stronger problem solvers and interview-ready developers.
 
 ---
 
-## Problem Statement
+# ❓ Problem Statement
 
 Most coding platforms provide verdicts such as:
 
-* Accepted ✅
-* Wrong Answer ❌
-* Time Limit Exceeded ⏳
+- ✅ Accepted
+- ❌ Wrong Answer
+- ⏳ Time Limit Exceeded
 
 However, they rarely explain:
 
-* What concept is missing?
-* Why did the mistake occur?
-* Which prerequisite topics should be learned first?
-* How can similar mistakes be prevented in the future?
+- What concept is missing?
+- Why did the mistake occur?
+- Which prerequisite topics should be learned first?
+- How can similar mistakes be prevented?
 
-As a result, learners often repeatedly make the same mistakes without understanding the root cause.
+As a result, learners repeatedly make similar mistakes without understanding their root cause.
 
-TraceBack addresses this challenge through AI-driven root cause analysis and concept visualization.
-
----
-
-## Key Features
-
-### 🤖 AI-Powered Code Analysis
-
-* Solution evaluation using Gemini AI
-* Context-aware code understanding
-* Problem-specific feedback generation
-* Optimization assessment
-
-### 📊 Performance Scoring
-
-* Optimization Score (0–100)
-* Confidence Score (0–100)
-* Interview Readiness Score (0–100)
-
-### 🔍 Root Cause Detection
-
-* Identifies the underlying reason behind mistakes
-* Detects weak concepts and learning gaps
-* Provides personalized explanations
-
-### ⚡ Complexity Analysis
-
-* Current Time Complexity
-* Current Space Complexity
-* Optimal Time Complexity
-* Optimal Space Complexity
-* Performance improvement recommendations
-
-### 🧠 Learning Intelligence
-
-* Concept prerequisite generation
-* Topic dependency identification
-* Recommended learning roadmap
-* Personalized improvement suggestions
-
-### 🎯 Practice Recommendation Engine
-
-* Topic-specific practice recommendations
-* Interview-focused question suggestions
-* Weakness-targeted learning paths
-
-### 📚 Edge Case Detection
-
-* Missing boundary condition identification
-* Corner case analysis
-* Robustness evaluation
-
-### 🌳 Interactive Algorithm Visualizer
-
-* BFS Traversal Visualization
-* DFS Traversal Visualization
-* Step-by-step execution animation
-* Replay functionality
-* Progress tracking
-
-### 🔗 Learning Dependency Graph
-
-* Visual representation of concept relationships
-* Structured learning pathways
-* Prerequisite topic mapping
-
-### 🎨 Modern User Experience
-
-* Responsive UI
-* Dark theme interface
-* Interactive animations
-* AI-inspired design system
+**TraceBack solves this challenge through AI-driven root cause analysis, concept mapping, and interactive visualizations.**
 
 ---
 
-## System Workflow
+# ✨ Key Features
+
+## 🤖 AI Code Analysis
+
+- AI-powered solution evaluation using Google Gemini
+- Context-aware code understanding
+- Structured JSON-based analysis
+- Optimization suggestions
+
+---
+
+## 📊 Performance Scoring
+
+- Optimization Score
+- Confidence Score
+- Interview Readiness Score
+
+---
+
+## 🔍 Root Cause Detection
+
+- Detects recurring mistakes
+- Identifies weak concepts
+- Explains why mistakes occurred
+- Suggests improvements
+
+---
+
+## ⚡ Complexity Analysis
+
+- Current Time Complexity
+- Current Space Complexity
+- Optimal Complexity
+- Performance improvement recommendations
+
+---
+
+## 🧠 Learning Intelligence
+
+- Concept prerequisite generation
+- Dependency graph creation
+- Personalized learning roadmap
+- Topic recommendations
+
+---
+
+## 🎯 Practice Recommendation Engine
+
+- Interview-focused questions
+- Weak-topic recommendations
+- Personalized practice suggestions
+
+---
+
+## 📚 Edge Case Detection
+
+- Boundary condition analysis
+- Corner case identification
+- Robustness evaluation
+
+---
+
+## 🌳 Interactive Visualizers
+
+- BFS Visualization
+- DFS Visualization
+- Step-by-step execution
+- Replay functionality
+
+---
+
+## 🔗 Concept Dependency Graph
+
+- Concept relationship visualization
+- Structured learning pathways
+- Prerequisite topic mapping
+
+---
+
+## 🎨 User Experience
+
+- Responsive Design
+- Dark Theme
+- Interactive Animations
+- Modern UI
+
+---
+
+# 🏗️ System Workflow
 
 ```text
 Code Submission
-       ↓
-AI Analysis Engine
-       ↓
+        │
+        ▼
+Google Gemini Analysis
+        │
+        ▼
 Root Cause Detection
-       ↓
+        │
+        ▼
 Complexity Evaluation
-       ↓
+        │
+        ▼
 Concept Gap Identification
-       ↓
+        │
+        ▼
 Dependency Mapping
-       ↓
-Learning Recommendations
-       ↓
-Interactive Visualization
+        │
+        ▼
+Practice Recommendations
+        │
+        ▼
+Interactive Visualizations
 ```
 
 ---
 
-## Technology Stack
-
-### Frontend
-
-* React.js
-* JavaScript
-* Tailwind CSS
-* React Router
-
-### AI Layer
-
-* Google Gemini API
-* Prompt Engineering
-* Structured JSON Output Generation
-
-### Visualization
-
-* Interactive Traversal Simulator
-* Dynamic UI Rendering
-
-### Deployment
-
-* Vercel
-
----
-
-## Project Architecture
+# 🏛️ Project Architecture
 
 ```text
 TraceBack
@@ -159,86 +174,169 @@ TraceBack
 │
 ├── AI Analysis Module
 │   ├── Solution Evaluation
-│   ├── Complexity Analysis
 │   ├── Root Cause Detection
+│   ├── Complexity Analysis
 │   └── Optimization Suggestions
 │
-├── Learning Intelligence Module
+├── Learning Intelligence
 │   ├── Concept Gap Detection
-│   ├── Prerequisite Mapping
-│   └── Question Recommendation
+│   ├── Dependency Mapping
+│   └── Practice Recommendation
 │
 ├── Visualization Engine
 │   ├── BFS Visualizer
 │   └── DFS Visualizer
 │
-└── Learning Dependency Graph
+└── Concept Dependency Graph
 ```
 
 ---
 
-## Impact
+# 🛠️ Tech Stack
 
-TraceBack promotes concept-driven learning by helping students:
+## Frontend
 
-* Understand mistakes deeply
-* Build stronger fundamentals
-* Improve problem-solving ability
-* Develop interview readiness
-* Learn through visualization
-* Follow structured learning paths
+- React
+- JavaScript
+- Tailwind CSS
+- React Router
 
----
+## AI
 
-## Future Enhancements
+- Google Gemini API
+- Prompt Engineering
 
-### User Learning Profiles
+## Visualization
 
-* Personalized progress tracking
-* Historical mistake analysis
-* Skill growth monitoring
+- Interactive Graph Visualizations
+- BFS & DFS Simulation
 
-### Expanded Visualizer Library
+## Deployment
 
-* Dynamic Programming Visualizers
-* Graph Algorithms
-* Tree Algorithms
-* Sorting Visualizations
+- Vercel
 
-### Adaptive Learning Engine
+## Tools
 
-* Personalized study plans
-* Weakness prediction
-* Smart revision scheduling
-
-### Community Features
-
-* Peer learning
-* Shared learning paths
-* Collaborative practice
-
-### Backend Integration
-
-* Authentication
-* Cloud storage
-* Learning analytics dashboard
+- Git
+- GitHub
+- VS Code
 
 ---
 
-## Why TraceBack?
+# 📸 Screenshots
 
-Traditional platforms answer:
+## 🏠 Landing Page
 
-> "Is your solution correct?"
+> *(Add Screenshot)*
+
+---
+
+## 🤖 AI Analysis Dashboard
+
+> *(Add Screenshot)*
+
+---
+
+## 🌳 BFS / DFS Visualizer
+
+> *(Add Screenshot)*
+
+---
+
+## 🔗 Concept Dependency Graph
+
+> *(Add Screenshot)*
+
+---
+
+# 🚀 Installation
+
+```bash
+git clone https://github.com/Manaswini-2512/TraceBack.git
+
+cd TraceBack
+
+npm install
+
+npm run dev
+```
+
+---
+
+# 📈 Current Limitations
+
+- Supports single code submission analysis
+- BFS and DFS visualizations currently implemented
+- User authentication not yet available
+- Learning history is not persisted
+
+---
+
+# 🗺️ Roadmap
+
+✅ AI Code Analysis
+
+✅ Root Cause Detection
+
+✅ Interview Readiness Score
+
+✅ BFS Visualizer
+
+✅ DFS Visualizer
+
+✅ Concept Dependency Graph
+
+⬜ User Authentication
+
+⬜ Progress Tracking
+
+⬜ Learning Analytics Dashboard
+
+⬜ Dynamic Programming Visualizer
+
+⬜ Graph Algorithm Visualizer
+
+⬜ Tree Visualizer
+
+⬜ Cloud Database Integration
+
+---
+
+# 🎯 Impact
+
+TraceBack helps learners:
+
+- Understand coding mistakes deeply
+- Build stronger problem-solving skills
+- Strengthen programming fundamentals
+- Improve interview readiness
+- Learn through interactive visualizations
+- Follow structured learning paths
+
+---
+
+# ⭐ Why TraceBack?
+
+Traditional coding platforms answer:
+
+> **"Is your solution correct?"**
 
 TraceBack answers:
 
-> "Why did you make this mistake, and how can you avoid it in the future?"
+> **"Why did you make this mistake, and how can you avoid it in the future?"**
 
 By combining AI analysis, concept mapping, and interactive visualizations, TraceBack transforms coding mistakes into meaningful learning experiences.
 
 ---
 
-## Team Vision
+# 👩‍💻 Author
 
-Our goal is to shift coding education from error detection to learning intelligence by helping learners uncover the reasoning behind mistakes and build stronger foundations for long-term success.
+**Manaswini Thatipally**
+
+- GitHub: https://github.com/Manaswini-2512
+- LinkedIn: https://www.linkedin.com/in/manaswini-thatipally/
+
+---
+
+⭐ **If you found this project useful, consider giving it a Star!**
+````
